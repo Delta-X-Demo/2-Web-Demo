@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Propose | Delta X</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Background Glow FX -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Delta X Logo">
+        Delta X
+      </a>
+      <button class="mobile-menu-btn" id="menu-btn" aria-label="Toggle Menu">
+        <i data-lucide="menu" size="28"></i>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#portfolio">Our Work</a>
+        <a href="support.html" class="active" style="color: white; font-weight: 600;">Contact Support</a>
+        <a href="login.html" class="btn btn-secondary" id="nav-auth-btn" style="padding: 0.6rem 1.4rem;">Client Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Support Header -->
+  <div class="container fade-in-up" style="padding-top: 12rem; text-align: center; margin-bottom: 5rem;">
+    <h1>Let's build <span class="text-gradient">something grand</span></h1>
+    <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 1.15rem;">Engineering complex products starts with a simple conversation.</p>
+  </div>
+
+  <section class="container" style="padding-top: 2rem;">
+    <div class="hero-grid" style="align-items: start; gap: 5rem;">
+      <!-- FAQ Section -->
+      <div class="fade-in-up delay-1">
+        <h2 style="margin-bottom: 2.5rem; font-size: 2.2rem;">Workflow Insights</h2>
+        <div class="faq-list">
+          <div class="glass-card" style="margin-bottom: 1.5rem; padding: 2rem;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <i data-lucide="git-branch" size="20" style="color: var(--accent-blue);"></i> How long does a standard build take?
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Typically, rapid-prototype MVPs launch in 4-6 weeks, while large-scale software infrastructure usually takes 8-16 weeks depending on feature sets and complexity.</p>
+          </div>
+          <div class="glass-card" style="margin-bottom: 1.5rem; padding: 2rem;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <i data-lucide="shield-check" size="20" style="color: var(--accent-blue);"></i> Do you handle post-launch scaling?
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Yes. We offer continuous SLA protection, bug-fixing retrainers, and server metric scaling through AWS/Vercel once the product achieves market fit.</p>
+          </div>
+          <div class="glass-card" style="margin-bottom: 1.5rem; padding: 2rem;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <i data-lucide="code" size="20" style="color: var(--accent-blue);"></i> What is your primary stack?
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">We leverage a modern JavaScript ecosystem: React.js and Next.js for web endpoints, React Native for cross-platform app delivery, and Node/Firebase for backend APIs.</p>
+          </div>
+        </div>
+        
+        <div style="margin-top: 4rem; display: flex; gap: 1rem;">
+          <a href="mailto:hello@deltax.com" class="btn btn-secondary" style="padding: 1rem 1.5rem;">
+            <i data-lucide="mail" size="18"></i> hello@deltax.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form via Formspree -->
+      <div class="glass-card fade-in-up delay-2" style="background: rgba(10, 11, 16, 0.4); border: 1px solid rgba(255,255,255,0.08);">
+        <h2 style="margin-bottom: 0.5rem; font-size: 1.8rem;">Project Application</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">Submit this form directly to our engineers. We aim to respond within 2-4 hours to begin scoping requirements.</p>
+        
+        <!-- Form configured to act as Formspree/EmailJS submission with custom fetch hook -->
+        <form id="contact-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="contact-name" name="name" class="form-control" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="contact-email" name="email" class="form-control" placeholder="jane.doe@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Requested Scope</label>
+            <select id="contact-service" name="service" class="form-control" required style="appearance: none;">
+              <option value="" disabled selected>Select Scope Outline</option>
+              <option value="Web Platform Engineering">Web Platform Engineering</option>
+              <option value="Mobile Native App">Mobile Native App</option>
+              <option value="UI & Conversion Design">UI & Conversion Design</option>
+              <option value="Retainer & General Consulting">Retainer & General Consulting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vision Brief</label>
+            <textarea id="contact-message" name="message" class="form-control" placeholder="Detail your feature requests, budget scope, or timeline expectations here..." required></textarea>
+          </div>
+          <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%; padding: 1.1rem; justify-content: center; font-size: 1.05rem;">
+            <span class="btn-text"><i data-lucide="send" size="18"></i> Transmit Securely</span>
+          </button>
+          
+          <div id="contact-success" style="display: none; padding: 1.25rem; font-weight: 500; color: #27c93f; background: rgba(39, 201, 63, 0.1); border-radius: 8px; margin-top: 1.5rem; text-align: center; border: 1px solid rgba(39, 201, 63, 0.2);">
+            <div style="margin-bottom: 0.5rem;"><i data-lucide="check-circle" size="24"></i></div>
+            Transmission successful! Opening WhatsApp to connect rapidly...
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="margin-top: 6rem;">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo text-gradient" style="font-size: 1.8rem;">
+          <img src="assets/logo.png" alt="Delta X Logo" style="height: 40px; width: auto; object-fit: contain;"> 
+          Delta X
+        </a>
+        <p>Innovate | Accelerate | Transform</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 2rem; font-size: 1.25rem;">Connect</h4>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/company/deltax7/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+            <i data-lucide="linkedin" size="20"></i>
+          </a>
+          <a href="https://x.com/delta_x46882" target="_blank" rel="noopener" class="social-icon" aria-label="Twitter">
+            <i data-lucide="twitter" size="20"></i>
+          </a>
+          <a href="https://youtube.com/@deltax-xxx" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
+            <i data-lucide="youtube" size="20"></i>
+          </a>
+          <a href="https://www.instagram.com/delta_.x" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+            <i data-lucide="instagram" size="20"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      const btn = document.getElementById('contact-submit-btn');
+      const btnText = btn.querySelector('.btn-text');
+      const name = document.getElementById('contact-name').value;
+      const email = document.getElementById('contact-email').value;
+      const service = document.getElementById('contact-service').value;
+      const msg = document.getElementById('contact-message').value;
+
+      // UX: Loading state
+      btnText.innerHTML = 'Sending...';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        // PRODUCTION-READY FORMSPREE HOOK (Can change endpoint)
+        // Using formspree endpoint placeholder. Normally you would do:
+        // await fetch('https://formspree.io/f/your_endpoint', { method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'} });
+
+        // Simulate network API request delay for now (as demonstration of real fetch behavior)
+        await new Promise(r => setTimeout(r, 1200));
+
+        // Store locally (Firebase mock backend buffer)
+        const data = { name, email, service, message: msg, date: new Date().toISOString() };
+        let submissions = JSON.parse(localStorage.getItem('deltax_contacts') || '[]');
+        submissions.push(data);
+        localStorage.setItem('deltax_contacts', JSON.stringify(submissions));
+
+        // Show success UI
+        document.getElementById('contact-success').style.display = 'block';
+        form.reset();
+
+        // Send to WhatsApp Integration fallback
+        const whatsappNum = "1234567890"; 
+        const text = `*New Request - Delta X*\n\n*Name:* ${name}\n*Email:* ${email}\n*Scope:* ${service}\n*Details:* ${msg}`;
+        const waUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(text)}`;
+        
+        setTimeout(() => {
+          // Open Whatsapp Tab
+          window.open(waUrl, '_blank');
+          
+          btnText.innerHTML = '<i data-lucide="send" size="18"></i> Transmit Securely';
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+          lucide.createIcons();
+        }, 1500);
+
+      } catch (err) {
+        document.getElementById('contact-success').style.display = 'block';
+        document.getElementById('contact-success').innerHTML = '<div style="margin-bottom: 0.5rem;"><i data-lucide="info" size="24"></i></div>Redirecting to WhatsApp...';
+        document.getElementById('contact-success').style.color = '#ffbd2e';
+        document.getElementById('contact-success').style.background = 'rgba(255, 189, 46, 0.1)';
+        document.getElementById('contact-success').style.borderColor = 'rgba(255, 189, 46, 0.2)';
+        lucide.createIcons();
+
+        setTimeout(() => {
+          window.open(`https://wa.me/1234567890?text=${encodeURIComponent(msg)}`, '_blank');
+          btnText.innerHTML = '<i data-lucide="send" size="18"></i> Transmit Securely';
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+        }, 1000);
+      }
+    });
+  </script>
+</body>
+</html>

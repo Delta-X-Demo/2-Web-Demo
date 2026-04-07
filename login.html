@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Delta X Client Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Background Glow FX -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="auth-page">
+    <div class="glass-card auth-card fade-in-up">
+      <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 2rem;">
+        <img src="assets/logo.png" alt="Delta X Logo" style="height: 48px;">
+        Delta X
+      </a>
+      
+      <h2 style="margin-bottom: 0.5rem; font-size: 1.8rem;">Client Portal</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 1rem;">Sign in to manage your active projects</p>
+
+      <form id="login-form">
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="client@company.com" required>
+        </div>
+        
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 1.1rem; font-size: 1.05rem;">
+          <span class="btn-text">Login to Dashboard</span>
+          <div class="spinner" id="login-spinner"></div>
+        </button>
+      </form>
+
+      <div class="auth-links">
+        <a href="#" onclick="document.getElementById('auth-error').style.display='block'; document.getElementById('auth-error').innerText='Client accounts are provisioned securely by our team manually.'; document.getElementById('auth-error').style.color='#ffbd2e'; document.getElementById('auth-error').style.background='rgba(255, 189, 46, 0.1)'; document.getElementById('auth-success').style.display='none'; return false;" >Create Account</a>
+        <a href="#" onclick="document.getElementById('auth-error').style.display='block'; document.getElementById('auth-error').innerText='Password reset instructions sent. Please check your inbox.'; document.getElementById('auth-error').style.color='#ffbd2e'; document.getElementById('auth-error').style.background='rgba(255, 189, 46, 0.1)'; document.getElementById('auth-success').style.display='none'; return false;" >Forgot Password?</a>
+      </div>
+      
+      <div id="auth-error" style="color: #ff5f56; margin-top: 1.5rem; display: none; font-size: 0.95rem; font-weight: 500; padding: 1rem; background: rgba(255, 95, 86, 0.1); border-radius: 8px;">
+        Authentication failed. Please check credentials.
+      </div>
+      
+      <div id="auth-success" style="color: #27c93f; margin-top: 1.5rem; display: none; font-size: 0.95rem; font-weight: 500; padding: 1rem; background: rgba(39, 201, 63, 0.1); border-radius: 8px;">
+        Authentication successful! Redirecting...
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

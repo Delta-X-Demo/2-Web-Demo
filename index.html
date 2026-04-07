@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delta X | Professional Digital Agency</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="description" content="We Build Websites & Apps That Help Your Business Grow. Premium digital agency services including Web Development, App Development, and UI/UX Design.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="preloader">
+    <div class="loader-content">
+      <div class="loader-brand">
+        <span style="color: var(--accent-blue);">DELTA</span> X
+      </div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <div class="loader-text" id="loader-status">INITIALIZING WORKSPACE...</div>
+    </div>
+  </div>
+
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <nav id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="Delta X Logo">
+        Delta X
+      </a>
+      <button class="mobile-menu-btn" id="menu-btn" aria-label="Toggle Menu">
+        <i data-lucide="menu" size="28"></i>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Our Work</a>
+        <a href="support.html">Contact Support</a>
+        <a href="login.html" class="btn btn-secondary" id="nav-auth-btn" style="padding: 0.6rem 1.4rem;">Client Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-content fade-in-up delay-1">
+        <div class="badge">
+          ⚡ Limited client slots available this month
+        </div>
+        <h1>We Build Products That <span class="text-gradient">Scale Fast</span></h1>
+        <p>Delta X is a premium digital agency engineering high-performance web and mobile applications tailored to your strategic goals.</p>
+        <div class="hero-btns fade-in-up delay-2">
+          <a href="support.html" class="btn btn-primary">
+            Start Your Project <i data-lucide="arrow-right" size="20"></i>
+          </a>
+          <a href="https://wa.me/1234567890" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
+            <i data-lucide="message-circle" size="20"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <div class="code-card fade-in-up delay-3">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="code-body">
+          <span class="keyword">const</span> <span class="function">deltaX</span> = {<br>
+          &nbsp;&nbsp;expertise: [<span class="string">'React'</span>, <span class="string">'Next.js'</span>, <span class="string">'Native'</span>],<br>
+          &nbsp;&nbsp;design: <span class="string">'Premium UI/UX'</span>,<br>
+          &nbsp;&nbsp;approach: <span class="string">'Data-Driven'</span>,<br>
+          &nbsp;&nbsp;<span class="function">buildProject</span>: <span class="keyword">async</span> (client) => {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">try</span> {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> blueprint = <span class="keyword">await</span> <span class="function">analyzeNeeds</span>(client);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="function">deployMasterpiece</span>(blueprint);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;} <span class="keyword">catch</span> (err) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// We handle the complex stuff</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="function">optimizeAndScale</span>(client);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+          &nbsp;&nbsp;}<br>
+          };<br><br>
+          <span class="function">deltaX.buildProject</span>({ <br>
+          &nbsp;&nbsp;vision: <span class="string">'Scalable Global App'</span><br>
+          });
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="container">
+    <div class="section-header fade-in-up">
+      <h2>Engineering Excellence</h2>
+      <p>Focused on robust, modern solutions across the entire digital spectrum.</p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="glass-card service-card">
+        <div class="service-icon"><i data-lucide="layout"></i></div>
+        <h3>Web Development</h3>
+        <p>High-performance web applications built with React, Next.js, and scalable APIs.</p>
+      </div>
+      <div class="glass-card service-card">
+        <div class="service-icon"><i data-lucide="smartphone"></i></div>
+        <h3>App Development</h3>
+        <p>Premium native-feeling iOS and Android experiences tailored for the global market.</p>
+      </div>
+      <div class="glass-card service-card">
+        <div class="service-icon"><i data-lucide="palette"></i></div>
+        <h3>UI/UX Design</h3>
+        <p>Visually stunning, data-informed interfaces designed to maximize user retention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="container" style="background: rgba(0,0,0,0.15); padding: 8rem 2rem; margin-top: 2rem; border-radius: 40px; border: 1px solid var(--glass-border);">
+    <div class="section-header fade-in-up">
+      <h2>Featured Works</h2>
+      <p>A glimpse into production-ready platforms we've built.</p>
+    </div>
+    
+    <div class="portfolio-grid">
+      <a href="#" class="glass-card project-card">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="FinTech Dashboard UX">
+          <div class="project-overlay">
+            <div class="project-info">
+              <h3>FinTech Dashboard</h3>
+              <p>Real-time financial analytics & secure transactions</p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="glass-card project-card">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=800" alt="E-Commerce Mobile App">
+          <div class="project-overlay">
+            <div class="project-info">
+              <h3>E-Commerce App</h3>
+              <p>High-conversion mobile retail app (React Native)</p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="glass-card project-card">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="SaaS Analytics Tool">
+          <div class="project-overlay">
+            <div class="project-info">
+              <h3>SaaS Analytics Tool</h3>
+              <p>Comprehensive B2B data visualization platform</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="glass-card cta-block fade-in-up">
+      <h2>Ready to scale your product?</h2>
+      <p style="color: var(--text-secondary); max-width: 500px; margin: 1rem auto 2.5rem; font-size: 1.1rem;">
+        Partner with Delta X to engineer software that works beautifully and grows seamlessly with your business.
+      </p>
+      <a href="support.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+        Get a Free Quote <i data-lucide="arrow-right" size="20"></i>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo text-gradient" style="font-size: 1.8rem;">
+          <img src="assets/logo.jpg" alt="Delta X Logo" style="height: 40px; width: auto; object-fit: contain;"> 
+          Delta X
+        </a>
+        <p>Innovate | Accelerate | Transform</p>
+        <p style="font-size: 0.95rem; margin-top: 1.5rem; line-height: 1.8;">Engineering scalable, high-performance tech tools for forward-thinking global brands.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 2rem; font-size: 1.25rem;">Connect</h4>
+        <div class="social-links">
+          <a href="" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin" size="20"></i></a>
+          <a href="" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" size="20"></i></a>
+          <a href="" class="social-icon" aria-label="YouTube"><i data-lucide="youtube" size="20"></i></a>
+          <a href="" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" size="20"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Delta X Agency. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

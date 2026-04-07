@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Delta X Client Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="dashboard-body" style="display: none;"> <!-- Hidden until auth check -->
+  <!-- Background Glow FX -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-container" style="padding-top: 1rem; padding-bottom: 1rem;">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Delta X Logo">
+        Delta X
+      </a>
+      <div class="nav-links">
+        <div class="dashboard-user">
+          <div class="avatar"><i data-lucide="user"></i></div>
+          <span id="user-email-display" style="font-weight: 500;">user@domain.com</span>
+        </div>
+        <button id="logout-btn" class="btn btn-secondary">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Header -->
+  <div class="dashboard-header container fade-in-up">
+    <div style="display: flex; gap: 0.5rem; align-items: center; color: var(--accent-blue); margin-bottom: 1rem; font-weight: 600;">
+      <i data-lucide="activity" size="20"></i> Active Workspace
+    </div>
+    <h1>Welcome back, <span class="text-gradient">Client</span></h1>
+    <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 1.1rem; max-width: 600px;">Here is an overview of your active deployments, project milestones, and tech infrastructure.</p>
+  </div>
+
+  <!-- Dashboard Content -->
+  <section class="container fade-in-up delay-1" style="padding-top: 4rem;">
+    <h2 style="font-size: 1.8rem;">Current Workstreams</h2>
+    
+    <div class="portfolio-grid" style="margin-top: 2rem;">
+      <div class="glass-card project-card" style="padding: 2.5rem; border: 1px solid rgba(59, 130, 246, 0.2);">
+        <div class="project-info" style="transform: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="margin: 0;">Alpha SaaS Platform</h3>
+            <span style="background: rgba(39, 201, 63, 0.1); color: #27c93f; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="check-circle" size="16"></i> QA Phase
+            </span>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">Phase 3: Final staging deployment, comprehensive testing, and load balancing setup.</p>
+          
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem;">
+             <span style="color: var(--text-secondary);">Timeline</span>
+             <span style="color: white;">75% Complete</span>
+          </div>
+          <div style="width: 100%; background: rgba(255,255,255,0.08); height: 10px; border-radius: 6px; overflow: hidden;">
+            <div style="width: 75%; background: var(--accent-gradient); height: 100%; border-radius: 6px; transition: width 1s ease;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="glass-card empty-state fade-in-up delay-2" style="margin-top: 3rem; background: rgba(255,255,255,0.01); border: 1px dashed var(--glass-border);">
+      <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+        <i data-lucide="folder-plus" size="32" style="color: var(--accent-blue);"></i>
+      </div>
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Launch a New Initiative</h3>
+      <p style="margin-bottom: 2rem; color: var(--text-secondary); max-width: 400px; margin-left: auto; margin-right: auto;">Need a new web app, a mobile pivot, or UI/UX consultation? Start laying the groundwork.</p>
+      <a href="support.html" class="btn btn-primary" style="padding: 1rem 2rem;">Request Proposal</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="margin-top: 4rem;">
+    <div class="container footer-bottom" style="border-top: none;">
+      &copy; 2026 Delta X Digital Agency. Authorized personnel only.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Initial Auth Check
+    document.addEventListener("DOMContentLoaded", () => {
+      if(typeof Auth !== 'undefined') {
+        if(!Auth.isLoggedIn()) {
+          window.location.href = 'login.html';
+        } else {
+          document.getElementById('dashboard-body').style.display = 'block';
+          const user = Auth.getUser();
+          if(user && document.getElementById('user-email-display')) {
+            document.getElementById('user-email-display').innerText = user.email;
+          }
+        }
+      }
+    });
+
+    const logoutBtn = document.getElementById('logout-btn');
+    if(logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        Auth.logout();
+        window.location.href = 'login.html';
+      });
+    }
+  </script>
+</body>
+</html>
